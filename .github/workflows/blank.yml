@@ -41,6 +41,7 @@ jobs:
           fi
           echo "=== Building in: $PROJECT_DIR ==="
           cd "$PROJECT_DIR"
+          sed -i 's/SoundType\.BEACON/SoundType.GLASS/g' src/main/java/com/vancotienlo/eip/registry/ModBlocks.java
           gradle build --no-daemon
 
       - name: Upload built JAR
